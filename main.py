@@ -1,21 +1,24 @@
-"""Save the Burnt Rice: A Three-Step Kitchen Rescue — entry for make.fun.
+"""Save the burnt rice: exactly three steps."""
 
-Writes the entry to output/entry.txt and prints it.
-"""
+ENTRY = """1. Kill the heat and do not stir—scoop only the pale top layer into a clean bowl, leaving every scorched grain behind.
+2. Drape a damp towel over the bowl for 5 minutes; the steam loosens the texture without turning it mushy.
+3. Fold in a teaspoon of butter or a squeeze of lemon, fluff with a fork, and serve—the burnt smell stays in the pot, not the rice."""
 
-import os
 
-ENTRY = (
-    "1) Off the heat: lift unburnt rice into a clean pot, leaving the scorched layer behind—never scrape. "
-    "2) Lay a slice of white bread on top, lid on, 10 minutes to absorb smoke. "
-    "3) Remove bread, sprinkle 1 tbsp water, re-steam 3 minutes; fluff."
-)
+def validate(entry: str) -> str:
+    lines = [line for line in entry.splitlines() if line.strip()]
+    if len(lines) != 3:
+        raise SystemExit(f"exactly three steps required, got {len(lines)}")
+    return entry
 
 
 def main() -> None:
-    os.makedirs("output", exist_ok=True)
-    with open("output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+    import os
+    from pathlib import Path
+
+    out = Path(os.getenv("OUTPUT_DIR", "/output"))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(validate(ENTRY) + "\n", encoding="utf-8")
     print(ENTRY)
 
 
